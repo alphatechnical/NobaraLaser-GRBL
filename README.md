@@ -1,5 +1,5 @@
 # NobaraLaser GRBL
-![NobaraLaser GRBL Screenshot](Zrzut%20ekranu_20261208_115115.png)
+![NobaraLaser GRBL Screenshot](screenshot.png)
 
 Native, lightweight GRBL laser engraver & 2-axis CNC controller for Linux (**Nobara / Fedora / Ubuntu / Debian**), built with **Python**, **PyQt6**, **Pillow**, and **Matplotlib**. No Wine or Windows dependencies required.
 
