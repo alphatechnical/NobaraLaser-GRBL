@@ -7,7 +7,7 @@ import serial.tools.list_ports
 from PIL import Image, ImageDraw, ImageFont
 from PyQt6.QtWidgets import (
     QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
-    QPushButton, QComboBox, QLabel, QLineEdit, QSpinBox, QTextEdit, QGroupBox
+    QPushButton, QComboBox, QLabel, QLineEdit, QSpinBox, QTextEdit, QGroupBox, QFileDialog
 )
 from PyQt6.QtCore import pyqtSignal, QObject
 
@@ -91,6 +91,9 @@ class NobaraLaserApp(QMainWindow):
         btn_focus.clicked.connect(lambda: self.send_cmd("M3 S10"))
         btn_off = QPushButton("Wyłącz laser (M5)")
         btn_off.clicked.connect(lambda: self.send_cmd("M5"))
+        btn_home = QPushButton("Bazowanie ($H)")
+        btn_home.clicked.connect(self.home_machine)
+        aux_row.addWidget(btn_home)
         aux_row.addWidget(btn_unlock)
         aux_row.addWidget(btn_focus)
         aux_row.addWidget(btn_off)
@@ -139,6 +142,14 @@ class NobaraLaserApp(QMainWindow):
         text_layout.addLayout(action_row)
 
         left_panel.addWidget(text_group)
+
+        # Grupa Plików G-Code
+        file_group = QGroupBox("4. Plik G-code")
+        file_layout = QHBoxLayout(file_group)
+        btn_load = QPushButton("Otwórz plik G-code")
+        btn_load.clicked.connect(self.load_gcode_file)
+        file_layout.addWidget(btn_load)
+        left_panel.addWidget(file_group)
         main_layout.addLayout(left_panel, 1)
 
         # --- PRAWA KOLUMNA: Konsola GRBL i ręczne komendy ---
@@ -220,6 +231,30 @@ class NobaraLaserApp(QMainWindow):
     def jog(self, dx, dy):
         self.send_cmd(f"$J=G91 G21 X{dx} Y{dy} F3000")
 
+
+    def home_machine(self):
+        self.send_cmd("$H")
+
+    def load_gcode_file(self):
+        file_path, _ = QFileDialog.getOpenFileName(self, "Otwórz plik G-code", "", "G-code Files (*.gcode *.nc *.txt);;All Files (*)")
+        if file_path:
+            try:
+                with open(file_path, 'r', encoding='utf-8') as f:
+                    lines = f.readlines()
+                self.append_log(f"--- Wczytano plik: {file_path} ({len(lines)} linii) ---")
+                def run_job():
+                    self.running_job = True
+                    for line in lines:
+                        if not self.running_job:
+                            break
+                        cmd = line.strip()
+                        if cmd and not cmd.startswith(";"):
+                            self.send_cmd(cmd)
+                            time.sleep(0.01)
+                    self.running_job = False
+                threading.Thread(target=run_job, daemon=True).start()
+            except Exception as e:
+                self.append_log(f"Błąd wczytywania pliku: {e}")
     def emergency_stop(self):
         self.running_job = False
         if self.ser and self.ser.is_open:
