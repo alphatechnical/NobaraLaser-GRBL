@@ -1,5 +1,7 @@
 # NobaraLaser GRBL
-![NobaraLaser GRBL Screenshot](screenshot.png)
+
+![NobaraLaser GRBL Screenshot](screenshot.<img width="3653" height="1962" alt="Zrzut ekranu_20261209_175219" src="https://github.com/user-attachments/assets/d1442c79-f7b0-40f8-97f0-117207514212" />
+png)
 
 Native, lightweight GRBL laser engraver & 2-axis CNC controller for Linux (**Nobara / Fedora / Ubuntu / Debian**), built with **Python**, **PyQt6**, **Pillow**, and **Matplotlib**. No Wine or Windows dependencies required.
 
@@ -20,23 +22,23 @@ Install dependencies and run the latest version directly from your terminal:
 
 **Nobara / Fedora:**
 ```bash
-sudo dnf install python3-pyqt6 python3-pyserial python3-pillow python3-matplotlib -y && wget -O nobara_laser.py https://githubusercontent.com && python3 nobara_laser.py
+sudo dnf install python3-pyqt6 python3-pyserial python3-pillow python3-matplotlib -y && wget -O nobara_laser.py https://raw.githubusercontent.com/alphatechnical/NobaraLaser-GRBL/main/nobara_laser.py && python3 nobara_laser.py
 ```
 
 **Ubuntu / Debian / Linux Mint:**
 ```bash
-sudo apt update && sudo apt install python3-pyqt6 python3-serial python3-pil python3-matplotlib wget -y && wget -O nobara_laser.py https://githubusercontent.com && python3 nobara_laser.py
+sudo apt update && sudo apt install python3-pyqt6 python3-serial python3-pil python3-matplotlib wget -y && wget -O nobara_laser.py https://raw.githubusercontent.com/alphatechnical/NobaraLaser-GRBL/main/nobara_laser.py && python3 nobara_laser.py
 ```
 
 ### Option 2: Clone with Git
 ```bash
-git clone https://github.com
+git clone https://github.com/alphatechnical/NobaraLaser-GRBL.git
 cd NobaraLaser-GRBL
 python3 nobara_laser.py
 ```
 
 ### Option 3: Download ZIP or Specific Release (Browser)
-1. Go to the **[Releases page](https://github.com)** (or click the green **`<> Code` → `Download ZIP`** button at the top of this page).
+1. Go to the **[Releases page](https://github.com/alphatechnical/NobaraLaser-GRBL/releases)** (or click the green **`<> Code` → `Download ZIP`** button at the top of this page).
 2. Download and extract the `.zip` archive of your chosen version (e.g., `v1.4.0`).
 3. Open a terminal inside the extracted folder and run:
    ```bash
