@@ -42,7 +42,7 @@ sudo apt update && sudo apt install -y python3 python3-pyqt6 python3-serial pyth
 
 ### 3. Clone & Run
 ```bash
-git clone https://github.com
+git clone https://github.com/alphatechnical/NobaraLaser-GRBL.git
 cd NobaraLaser-GRBL
 python3 nobara_laser.py
 ```
@@ -63,4 +63,4 @@ python3 nobara_laser.py
 ---
 
 ## Project Origin
-Developed and maintained by **Alphatechnical** (`https://github.com`).
+Developed and maintained by **Alphatechnical** (`https://github.com/alphatechnical`).
