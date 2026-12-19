@@ -1,4 +1,4 @@
-# NobaraLaser Paint & CAD v2.5 — Native Linux GRBL Laser Controller
+# NobaraLaser Paint & CAD v3.0 — Native Linux GRBL Laser Controller
 
 ![Python](https://shields.io)
 ![PyQt6](https://shields.io)
